@@ -54,7 +54,8 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px;overflow-x:hidden}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px;overflow-x:hidden;animation:pageLoad .55s ease-out both}
+@keyframes pageLoad{from{opacity:0}to{opacity:1}}
 img,svg,iframe{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--serif);line-height:1.12;margin:0 0 .5em;color:var(--green-800);font-weight:600}
@@ -121,10 +122,11 @@ p{margin:0 0 1em}
    radial-gradient(50% 60% at 15% 85%,rgba(168,78,56,.35),transparent 70%),
    linear-gradient(135deg,#14281f,#2a4f45 55%,#1d3a33);
   background-size:cover;background-position:center}
-.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 26s ease-out both alternate}
+.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 26s ease-out both alternate,heroReveal 2.4s ease-out both}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
-.hero__media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,28,22,.62) 0%,rgba(14,28,22,.32) 42%,rgba(14,28,22,.88) 100%)}
-.hero__media::after{z-index:1;content:"";position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 90px)}
+@keyframes heroReveal{0%{opacity:0}20%{opacity:0}100%{opacity:1}}
+.hero__media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,22,16,.72) 0%,rgba(14,28,22,.26) 40%,rgba(10,22,16,.88) 100%)}
+.hero__media::after{z-index:1;content:"";position:absolute;inset:0}
 .hero__content{max-width:820px}
 .hero h1 span{display:block;font-style:italic;color:var(--brass-light);font-weight:500}
 .hero p.lead{color:#e6ece7;font-size:1.25rem;margin:1.2rem 0 2rem}
@@ -132,6 +134,14 @@ p{margin:0 0 1em}
 .hero__badges{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2.2rem;font-size:.92rem;color:#dbe5de;list-style:none;padding:0}
 .hero__badges li{display:flex;gap:.5rem;align-items:center}
 .hero__badges .icon{color:var(--brass-light)}
+/* Hero content staggered entrance */
+.hero__content>.eyebrow,.hero__content>h1,.hero__content>p,.hero__content>.hero__cta,.hero__content>.hero__badges{animation:heroSlideUp 1s cubic-bezier(.22,1,.36,1) both}
+.hero__content>.eyebrow{animation-delay:.4s}
+.hero__content>h1{animation-delay:.62s}
+.hero__content>p.lead{animation-delay:.82s}
+.hero__content>.hero__cta{animation-delay:1.02s}
+.hero__content>.hero__badges{animation-delay:1.22s}
+@keyframes heroSlideUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 
 /* ============ Booking widget ============ */
 .booking{position:relative;z-index:5;margin-top:-6.5rem}
@@ -268,6 +278,20 @@ img[hidden]{display:none!important}
 .amenity .icon{width:2.1rem;height:2.1rem;color:var(--brass-light);margin-bottom:1rem}
 .amenity h3{font-size:1.3rem;margin-bottom:.3rem}
 .amenity p{margin:0;font-size:.93rem;color:#c0cfc7}
+/* Amenity stagger — children animate when container enters viewport */
+.amenities .amenity{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1),background .3s,border-color .3s}
+.amenities.in .amenity{opacity:1;transform:none}
+.amenities.in .amenity:nth-child(2){transition-delay:.07s}
+.amenities.in .amenity:nth-child(3){transition-delay:.14s}
+.amenities.in .amenity:nth-child(4){transition-delay:.21s}
+.amenities.in .amenity:nth-child(5){transition-delay:.28s}
+.amenities.in .amenity:nth-child(6){transition-delay:.35s}
+.amenities.in .amenity:nth-child(7){transition-delay:.07s}
+.amenities.in .amenity:nth-child(8){transition-delay:.14s}
+.amenities.in .amenity:nth-child(9){transition-delay:.21s}
+.amenities.in .amenity:nth-child(10){transition-delay:.28s}
+.amenities.in .amenity:nth-child(11){transition-delay:.35s}
+.amenities.in .amenity:nth-child(12){transition-delay:.42s}
 
 /* ============ Offers ============ */
 .offer-empty{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;background:var(--white);border-radius:20px;padding:clamp(1.8rem,4vw,3.2rem);box-shadow:var(--shadow-sm);border:1px dashed var(--brass)}
@@ -316,6 +340,11 @@ img[hidden]{display:none!important}
 .quote blockquote{margin:1.6rem 0 1.2rem;font:italic 500 1.28rem/1.45 var(--serif)}
 .quote cite{font-style:normal;font-size:.85rem;letter-spacing:.06em;color:var(--brass-light)}
 .review-note{margin-top:1.5rem;font-size:.85rem;color:var(--muted)}
+/* Quote stagger */
+.quotes .quote{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.4,0,.2,1),transform .65s cubic-bezier(.4,0,.2,1)}
+.quotes.in .quote{opacity:1;transform:none}
+.quotes.in .quote:nth-child(2){transition-delay:.16s}
+.quotes.in .quote:nth-child(3){transition-delay:.32s}
 
 /* ============ FAQ ============ */
 .faq{max-width:860px;margin-inline:auto}
@@ -360,7 +389,7 @@ img[hidden]{display:none!important}
 .mobile-cta{display:none}
 
 /* ============ Motion ============ */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -405,6 +434,152 @@ img[hidden]{display:none!important}
   .mobile-cta{display:flex;position:fixed;inset:auto 0 0 0;z-index:90;padding:.7rem 1rem;background:rgba(20,40,31,.97);backdrop-filter:blur(8px);box-shadow:0 -6px 20px rgba(0,0,0,.25)}
   body{padding-bottom:70px}
 }
+
+/* ============ Premium Layer ============ */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:rgba(184,146,74,.22);color:var(--ink)}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--brass-dark),var(--brass));border-radius:99px}
+
+/* Richer header on scroll */
+.site-header.is-solid{
+  background:rgba(13,25,19,.95);
+  backdrop-filter:blur(28px) saturate(1.7);
+  -webkit-backdrop-filter:blur(28px) saturate(1.7);
+  box-shadow:0 1px 0 rgba(184,146,74,.2),0 8px 36px rgba(0,0,0,.38)
+}
+
+/* Gold gradient progress bar */
+.progress{background:linear-gradient(90deg,var(--brass-dark),var(--brass-light),var(--brass))}
+
+/* Gold shimmer h2 on dark backgrounds */
+.section--dark .section-head h2,.band h2{
+  background:linear-gradient(130deg,#f7f2ea 25%,var(--brass-light) 60%,#e3c980 85%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+
+/* Richer section-head center divider */
+.section-head.center h2::after{
+  width:80px;height:1.5px;margin:1.4rem auto 0;
+  background:linear-gradient(90deg,transparent,var(--brass-dark) 25%,var(--brass-light) 50%,var(--brass-dark) 75%,transparent)
+}
+
+/* Hero badges top separator */
+.hero__badges{padding-top:1.8rem;border-top:1px solid rgba(227,207,160,.18);margin-top:2rem}
+
+/* Premium booking card */
+.booking-card{
+  box-shadow:0 2px 0 rgba(184,146,74,.2),0 28px 72px rgba(20,40,31,.18),0 4px 16px rgba(20,40,31,.1);
+  border:1px solid rgba(184,146,74,.28)
+}
+.booking-card h2{
+  padding-bottom:.9rem;
+  border-bottom:1px solid rgba(184,146,74,.12);
+  margin-bottom:1.2rem
+}
+
+/* Facts card */
+.facts{
+  background:linear-gradient(135deg,#fff,#fdfaf2);
+  border-radius:22px;padding:2.2rem 2.6rem;
+  border:1px solid rgba(184,146,74,.15);
+  box-shadow:0 4px 24px rgba(20,40,31,.07),0 1px 0 rgba(184,146,74,.12)
+}
+
+/* Gold gradient primary button */
+.btn--primary{
+  background:linear-gradient(135deg,#ceab65,var(--brass) 50%,#9e7733);
+  box-shadow:0 6px 22px rgba(184,146,74,.48),inset 0 1px 0 rgba(255,255,255,.18)
+}
+.btn--primary:hover{
+  background:linear-gradient(135deg,#dabb74,#ceab65 50%,var(--brass));
+  box-shadow:0 14px 36px rgba(184,146,74,.62),inset 0 1px 0 rgba(255,255,255,.2);
+  transform:translateY(-3px)
+}
+
+/* Room cards premium */
+.room{
+  border:1px solid rgba(184,146,74,.1);
+  border-radius:22px;
+  box-shadow:0 2px 18px rgba(20,40,31,.08)
+}
+.room:hover{
+  border-color:rgba(184,146,74,.3);
+  box-shadow:0 22px 54px rgba(20,40,31,.18)
+}
+
+/* Carousel slide body */
+.slide__body{background:linear-gradient(155deg,#fffef9 0%,#faf5eb 100%)}
+.car-viewport{border-radius:28px;box-shadow:0 4px 0 rgba(184,146,74,.12),0 24px 64px rgba(20,40,31,.18)}
+
+/* Amenity radial glow */
+.amenity{position:relative;overflow:hidden}
+.amenity::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 0,rgba(184,146,74,.16),transparent 65%);
+  opacity:0;transition:opacity .4s
+}
+.amenity:hover::before{opacity:1}
+.amenity:hover{
+  background:rgba(255,255,255,.1);
+  transform:translateY(-6px);
+  border-color:rgba(184,146,74,.5);
+  box-shadow:0 12px 36px rgba(0,0,0,.2)
+}
+
+/* Score cards */
+.score{
+  background:linear-gradient(155deg,#fff,#fdf9f2);
+  border:1px solid rgba(184,146,74,.12);
+  border-radius:18px
+}
+.score b{color:var(--brass-dark);letter-spacing:-.02em}
+
+/* Premium quote cards */
+.quote{
+  background:linear-gradient(155deg,var(--green-700) 0%,var(--green-800) 100%);
+  border:1px solid rgba(227,207,160,.14);
+  border-radius:22px
+}
+.quote blockquote{font-size:1.22rem;line-height:1.52}
+.quote::before{color:var(--brass);opacity:.85}
+
+/* About ticks subtle separator */
+.about ul.ticks li{padding:.4rem 0;border-bottom:1px solid rgba(184,146,74,.08)}
+.about ul.ticks li:last-child{border-bottom:none}
+
+/* About stamp depth */
+.about__stamp{box-shadow:0 20px 48px rgba(14,28,22,.5),0 0 0 1px rgba(184,146,74,.4)}
+
+/* Offer card */
+.offer-empty{border:1px solid rgba(184,146,74,.3);border-radius:24px;background:linear-gradient(135deg,#fff,#fdfaf2)}
+
+/* Enquiry card */
+.enquiry{
+  border-radius:24px;
+  box-shadow:0 2px 0 rgba(184,146,74,.14),0 24px 64px rgba(20,40,31,.16)
+}
+
+/* Gallery tile */
+.gallery .tile{border-radius:18px}
+
+/* FAQ first border */
+.faq-item:first-child{border-top:1px solid #d9d0bb}
+.faq-q{font-size:1.22rem}
+.policies{border-radius:20px}
+
+/* Premium footer */
+.site-footer{
+  background:linear-gradient(180deg,#0d1f17 0%,var(--green-900) 100%);
+  border-top:1px solid rgba(184,146,74,.14)
+}
+.footer-bottom{color:rgba(185,200,192,.7)}
+
+/* Mobile sticky CTA premium */
+.mobile-cta{padding:.9rem 1.2rem;border-top:1px solid rgba(184,146,74,.18)}
 </style>
 
 <!-- ============ Structured data ============ -->
@@ -728,19 +903,19 @@ img[hidden]{display:none!important}
       <h2 id="amenities-title">Everything you need, nothing you don't</h2>
       <p class="lead" style="margin-inline:auto">Practical comforts that make a Studio City stay easy.</p>
     </div>
-    <div class="amenities">
-      <div class="amenity reveal"><svg class="icon"><use href="#i-wifi"/></svg><h3>Free Wi-Fi</h3><p>Complimentary wireless internet for guests.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-car"/></svg><h3>Free parking</h3><p>On-site parking at no charge, with covered carports at the bungalow rooms. Height restrictions apply.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-clock"/></svg><h3>24-hour front desk</h3><p>Help with arrivals, directions and local tips at any hour.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-ticket"/></svg><h3>Tour &amp; ticket help</h3><p>Assistance planning visits to nearby studios and attractions.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-bag"/></svg><h3>Luggage storage</h3><p>Store your bags before check-in or after check-out.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-shirt"/></svg><h3>Laundry</h3><p>Laundry facilities and dry-cleaning services.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-snow"/></svg><h3>Air conditioning</h3><p>Climate control and premium bedding in every guest room.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-nosmoke"/></svg><h3>Smoke-free</h3><p>A non-smoking property for cleaner, fresher rooms.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-sparkle"/></svg><h3>Daily housekeeping</h3><p>Rooms refreshed daily during your stay.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-users"/></svg><h3>Family rooms</h3><p>Quad-capacity rooms with two queen beds for groups.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-lock"/></svg><h3>Front-desk safe</h3><p>Secure storage for valuables at the front desk.</p></div>
-      <div class="amenity reveal"><svg class="icon"><use href="#i-shower"/></svg><h3>Private bathroom</h3><p>En-suite bathroom with shower in every room.</p></div>
+    <div class="amenities reveal">
+      <div class="amenity"><svg class="icon"><use href="#i-wifi"/></svg><h3>Free Wi-Fi</h3><p>Complimentary wireless internet for guests.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-car"/></svg><h3>Free parking</h3><p>On-site parking at no charge, with covered carports at the bungalow rooms. Height restrictions apply.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-clock"/></svg><h3>24-hour front desk</h3><p>Help with arrivals, directions and local tips at any hour.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-ticket"/></svg><h3>Tour &amp; ticket help</h3><p>Assistance planning visits to nearby studios and attractions.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-bag"/></svg><h3>Luggage storage</h3><p>Store your bags before check-in or after check-out.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-shirt"/></svg><h3>Laundry</h3><p>Laundry facilities and dry-cleaning services.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-snow"/></svg><h3>Air conditioning</h3><p>Climate control and premium bedding in every guest room.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-nosmoke"/></svg><h3>Smoke-free</h3><p>A non-smoking property for cleaner, fresher rooms.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-sparkle"/></svg><h3>Daily housekeeping</h3><p>Rooms refreshed daily during your stay.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-users"/></svg><h3>Family rooms</h3><p>Quad-capacity rooms with two queen beds for groups.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-lock"/></svg><h3>Front-desk safe</h3><p>Secure storage for valuables at the front desk.</p></div>
+      <div class="amenity"><svg class="icon"><use href="#i-shower"/></svg><h3>Private bathroom</h3><p>En-suite bathroom with shower in every room.</p></div>
     </div>
   </div>
 </section>
@@ -830,16 +1005,16 @@ img[hidden]{display:none!important}
       <div class="score"><b>8.9</b><strong>Very good</strong><span>out of 10 · Trip.com, 119 verified reviews</span></div>
       <div class="score"><b>4.5</b><strong>Yelp</strong><span>out of 5 · 349 reviews</span></div>
     </div>
-    <div class="quotes">
-      <figure class="quote reveal" style="margin:0">
+    <div class="quotes reveal">
+      <figure class="quote" style="margin:0">
         <blockquote>The staff at The El Royale Hotel was excellent. They were extremely kind and were very attentive to my needs.</blockquote>
         <figcaption><cite>David · 2-night stay · 10/10 · Hotels.com</cite></figcaption>
       </figure>
-      <figure class="quote reveal" style="margin:0">
+      <figure class="quote" style="margin:0">
         <blockquote>Clean, close to Universal Studios, friendly and humerous staff.</blockquote>
         <figcaption><cite>Wickstrom, United States · Booking.com</cite></figcaption>
       </figure>
-      <figure class="quote reveal" style="margin:0">
+      <figure class="quote" style="margin:0">
         <blockquote>Great shower, very comfortable bed with lots of pillows.</blockquote>
         <figcaption><cite>Angela, Brazil · Booking.com</cite></figcaption>
       </figure>
